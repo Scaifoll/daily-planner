@@ -30,7 +30,10 @@ def read_task(task_id: int, db: Session = Depends(get_db)):
 
 @router.put("/tasks/{task_id}", response_model=schemas.Task)
 def update_task(task_id: int, task: schemas.TaskUpdate, db: Session = Depends(get_db)):
-    return crud.update_task(db, task_id, task)
+    updated = crud.update_task(db, task_id, task)
+    if updated is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return updated
 
 @router.delete("/tasks/{task_id}")
 def delete_task(task_id: int, db: Session = Depends(get_db)):
@@ -40,4 +43,3 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
 
     crud.delete_task(db, task_id)
     return {"detail": "Task deleted", "Task id": f"{task_id}"}
-

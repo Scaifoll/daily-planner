@@ -1,39 +1,27 @@
-# 🗓️ Daily Planner API
+# Daily Planner API
 
-[![GitHub Repo](https://img.shields.io/badge/GitHub-daily--planner-blue?logo=github)](https://github.com/Scaifoll/daily-planner)
-[![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+A small task tracker built with FastAPI, SQLAlchemy 2 and SQLite. Create a task, update its completion status and inspect the resulting JSON in Swagger UI.
 
-**Daily Planner API** — backend-приложение на FastAPI для ведения ежедневных задач. Предоставляет RESTful API с полной CRUD-функциональностью и возможностью помечать задачи как отработанные.
+[![Checks](https://github.com/Scaifoll/daily-planner/actions/workflows/check.yml/badge.svg)](https://github.com/Scaifoll/daily-planner/actions/workflows/check.yml) · [MIT](LICENSE)
 
----
+## Try a round trip
 
-## 🔧 Стек технологий
+Use Python 3.12 in a virtual environment.
 
-- Python 3.10+
-- FastAPI
-- SQLAlchemy
-- Alembic
-- SQLite (по умолчанию, можно заменить на PostgreSQL или MySQL)
-- Pydantic
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m uvicorn app.main:app --reload
+```
 
----
+Open [the interactive API](http://127.0.0.1:8000/docs) and use the ID returned by the first request.
 
-## 📌 Возможности
+| Request | Body or result |
+| --- | --- |
+| `POST /tasks/` | `{"title":"Deploy"}` |
+| `GET /tasks/` | All saved tasks |
+| `PUT /tasks/1` | `{"title":"Deploy","is_done":true}` |
+| `GET /tasks/1` | Updated task or 404 |
+| `DELETE /tasks/1` | Confirmation or 404 |
 
-- ✅ Создание новой задачи
-- 🔍 Получение списка всех задач
-- 📄 Получение задачи по ID
-- ✏️ Обновление задачи
-- ❌ Удаление задачи
-- ☑️ Отметка задачи как выполненной
-
----
-
-## 🚀 Быстрый старт
-
-### 1. Клонировать репозиторий
-
-```bash
-git clone https://github.com/Scaifoll/daily-planner.git
-cd daily-planner
+[Routes](app/routes.py) handle HTTP errors, [schemas](app/schemas.py) validate input and [CRUD functions](app/crud.py) own database writes. The app creates a local `test.db` on import. [Tests](test_tasks.py) override the session with in-memory SQLite. This single-user demo has no authentication.
